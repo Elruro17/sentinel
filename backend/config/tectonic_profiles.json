@@ -1,0 +1,10 @@
+{
+  "PA": {
+    "region": "PA",
+    "plane_residual_km": 1.0,
+    "omori_c_days": 0.05,
+    "omori_p": 1.0,
+    "friction_coefficient": 0.4,
+    "moment_weighting": false
+  }
+}

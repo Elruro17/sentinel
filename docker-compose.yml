@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////data/sentinel.db
+    volumes:
+      - sentinel-data:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:3217:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+volumes:
+  sentinel-data:
